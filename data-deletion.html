@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Deletion Instructions — CreatorFlow</title>
+  <meta name="description" content="How to request deletion of your data from a CreatorFlow instance, what the Meta data-deletion callback does, and what is deleted or kept." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0B0B0D" />
+  <link rel="canonical" href="https://artraw-tech.github.io/creatorflow/data-deletion.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CreatorFlow" />
+  <meta property="og:title" content="Data Deletion Instructions — CreatorFlow" />
+  <meta property="og:description" content="How to request deletion of data collected by CreatorFlow instances, including Instagram data via the official Meta APIs." />
+  <meta property="og:url" content="https://artraw-tech.github.io/creatorflow/data-deletion.html" />
+  <meta property="og:image" content="https://artraw-tech.github.io/creatorflow/assets/img/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Data Deletion Instructions — CreatorFlow" />
+  <meta name="twitter:description" content="How to request deletion of data collected by CreatorFlow instances, including Instagram data via the official Meta APIs." />
+  <meta name="twitter:image" content="https://artraw-tech.github.io/creatorflow/assets/img/og.png" />
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./guide.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="CreatorFlow — home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#C8FF4D"/><path d="M19 44 C19 33 26 32 32 32 C38 32 45 31 45 20" fill="none" stroke="#0B0B0D" stroke-width="6.5" stroke-linecap="round"/><circle cx="19" cy="44" r="7.2" fill="#0B0B0D"/><circle cx="45" cy="20" r="7.2" fill="#0B0B0D"/><circle cx="46" cy="45" r="4.6" fill="#FF6B3D"/></svg>
+        <span class="brand-word">creatorflow</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="./index.html#features">Features</a>
+        <a href="./index.html#automation">Automation</a>
+        <a href="./guide.html">Guide</a>
+        <a href="./index.html#deploy">Deploy</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm header-star" href="https://github.com/artraw-tech/creatorflow" target="_blank" rel="noopener noreferrer" aria-label="Star CreatorFlow on GitHub">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>Star</span><span class="star-count" data-github-stars hidden></span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile" hidden>
+      <a href="./index.html">Home</a>
+      <a href="./guide.html">Guide</a>
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#deploy">Deploy</a>
+      <a class="mobile-menu-github" href="https://github.com/artraw-tech/creatorflow" target="_blank" rel="noopener noreferrer">Star on GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main id="main" class="legal-page">
+    <section class="legal-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="./index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Data Deletion</span></nav>
+        <h1>Data <em>Deletion</em> Instructions</h1>
+        <p class="doc-lead">How to request deletion of personal data collected through a CreatorFlow-powered site — including data received from Instagram through the official Meta APIs. Last updated: December 17, 2026.</p>
+        <div class="legal-meta"><span>Signed Meta callback supported</span><span>In-app request form</span><span>Email request option</span></div>
+      </div>
+    </section>
+
+    <div class="container legal-wrap">
+      <div class="legal-note">
+        <strong>First, who holds your data?</strong> CreatorFlow is free, self-hosted software. This page covers both (1) this static marketing website at <code>artraw-tech.github.io/creatorflow</code>, which stores no personal data, and (2) any independent website, store, booking page or Instagram automation built with CreatorFlow. If you interacted with a CreatorFlow-powered site, its operator is the data controller — the project maintainers cannot access that site's database.
+      </div>
+
+      <h2>1. This marketing website</h2>
+      <p>This site is a set of static files hosted on GitHub Pages. It has no user accounts, no sign-in, no database, no contact form, no cookies and no analytics trackers. We do not collect or store personal information here, so there is nothing for us to delete. The optional GitHub star button in the header may call the public GitHub REST API directly from your browser; that request goes to GitHub and the response is not stored by this site.</p>
+      <p>If you want GitHub to remove data you posted on GitHub itself (such as an issue or comment in the repository), use GitHub's own account and content controls or contact GitHub Support.</p>
+
+      <h2>2. A CreatorFlow-powered site you visited</h2>
+      <p>Each CreatorFlow instance is deployed and operated independently. The owner of that site — the creator whose bio page, store, booking page or Instagram account you interacted with — controls its database, its retention and its deletion process. To request deletion from that site:</p>
+      <ul>
+        <li>Use the contact details (email, WhatsApp or contact link) shown on that site, or contact the creator directly through the channel where you interacted with them.</li>
+        <li>If the operator has enabled the feature, visit <code>https://that-site.example/data-deletion</code> and use the on-page request form.</li>
+        <li>Include the email address or phone number you used and, if relevant, your Instagram username so the operator can locate your records.</li>
+        <li>Every CreatorFlow instance also serves its own privacy policy at <code>/privacy</code> with the operator's contact details.</li>
+      </ul>
+
+      <h2>3. Requesting deletion on a CreatorFlow instance (operator view)</h2>
+      <p>The self-hosted software ships with these deletion paths out of the box. They record your request and notify the instance operator, who completes the deletion from the admin panel and database.</p>
+
+      <h3>Option A — Remove the app from Instagram (instant signal)</h3>
+      <p>In Instagram, open <strong>Settings and activity → Website permissions → Apps and websites</strong>, select the app connected to the CreatorFlow site and remove it. Meta sends a signed <code>signed_request</code> to the instance's data-deletion callback. The app verifies the HMAC-SHA256 signature with the Meta App Secret, records the request, alerts the operator, and replies with a status URL and confirmation code that is shown at <code>/data-deletion?code=…</code>. Meta also offers a general data-deletion request form for apps.</p>
+
+      <h3>Option B — Use the site's Data Deletion form</h3>
+      <p>A hosted CreatorFlow instance exposes <code>/data-deletion</code> with a short request form (email, Instagram handle, reason). Submitting it returns an immediate confirmation code and notifies the operator by email when email is configured. No password or Instagram login is involved.</p>
+
+      <h3>Option C — Email the operator</h3>
+      <p>Email the contact address published on that site with the subject “Data deletion”. The operator may ask you to verify ownership before deleting anything, so nobody can delete someone else's data.</p>
+
+      <h2>4. What gets deleted, and what may be retained</h2>
+      <p>For a valid request on a CreatorFlow instance, the operator deletes or anonymises:</p>
+      <ul>
+        <li><strong>Lead records</strong> — name, email, phone, message and tags linked to you.</li>
+        <li><strong>Instagram automation data</strong> — logs, stored messaging identifiers and conversation state tied to your Instagram-scoped user ID.</li>
+        <li><strong>Webhook payload records</strong> containing your comment, story reply or DM content.</li>
+        <li><strong>Active download links</strong> tied to you are revoked. Order records may be retained only where Indian tax or accounting law requires it; other records are deleted or anonymised.</li>
+        <li><strong>Booking contact details</strong> — unless a scheduled session is still upcoming for both parties.</li>
+      </ul>
+      <p>Requests are usually completed within 30 days. An instance may keep minimal security or legal-compliance logs as required by law. See the instance's <a href="./privacy.html">Privacy Policy</a> principles for details.</p>
+
+      <h2>5. For Meta App Review — callback details</h2>
+      <p>CreatorFlow instances implement Meta's Data Deletion Callback and Request URL at:</p>
+      <div class="code-block" style="margin:14px 0 16px">
+        <div class="code-head"><span>Data deletion callback</span></div>
+        <pre><code>POST https://yourdomain.com/api/webhooks/meta-data-deletion
+Content-Type: application/x-www-form-urlencoded
+Body: signed_request=&lt;payload&gt;.&lt;base64url-HMAC-SHA256&gt;
+
+Response JSON:
+{
+  "url": "https://yourdomain.com/data-deletion?code=CFD-...",
+  "confirmation_code": "CFD-..."
+}</code></pre>
+      </div>
+      <p>The callback verifies the signature with <code>META_APP_SECRET</code> and rejects invalid requests with HTTP 400. The public request form endpoint used by the in-app page is <code>POST /api/data-deletion/request</code> and returns <code>{ "ok": true, "confirmationCode": "CFD-..." }</code>. When Meta redirects a user back with <code>?code=…</code>, the instance's <code>/data-deletion</code> page shows the recorded confirmation.</p>
+
+      <h2>6. Contact</h2>
+      <p>Questions about the open-source project or this page can be raised in the <a href="https://github.com/artraw-tech/creatorflow/issues" target="_blank" rel="noopener noreferrer">GitHub repository issues</a>. For data held by a specific CreatorFlow-powered site, contact that site's operator using the details published there.</p>
+
+      <nav class="legal-nav" aria-label="Legal pages">
+        <a href="./index.html">← Home</a>
+        <a href="./privacy.html">Privacy policy</a>
+        <a href="./terms.html">Terms of use</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:0;padding-top:0">
+      <p>© <span data-year>2026</span> CreatorFlow · MIT License · <a href="./privacy.html" style="color:inherit">Privacy</a> · <a href="./terms.html" style="color:inherit">Terms</a> · <a href="./data-deletion.html" style="color:inherit">Data deletion</a></p>
+      <p class="footer-disclaimer">CreatorFlow is an independent open-source project and is not affiliated with Meta, Instagram or any other third-party platform named on this site.</p>
+    </div>
+  </footer>
+  <script src="./app.js" defer></script>
+</body>
+</html>

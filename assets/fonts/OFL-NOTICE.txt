@@ -1,0 +1,8 @@
+Fonts bundled with the CreatorFlow marketing site (latin subsets, woff2) are licensed under the SIL Open Font License 1.1:
+
+- Bricolage Grotesque — © The Bricolage Grotesque Project Authors (https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque)
+- Instrument Serif — © The Instrument Serif Project Authors (https://github.com/google/fonts/tree/main/ofl/instrumentserif)
+- DM Sans — © The DM Sans Project Authors (https://github.com/google/fonts/tree/main/ofl/dmsans)
+- JetBrains Mono — © The JetBrains Mono Project Authors (https://github.com/google/fonts/tree/main/ofl/jetbrainsmono)
+
+OFL text: https://openfontlicense.org/open-font-license-official-text/
