@@ -1,6 +1,26 @@
 # Deploying CreatorFlow on Cloudflare (free tier)
 
-CreatorFlow is a standard Next.js 16 Node.js app (App Router, route handlers, `pg` / PGlite). There are two practical ways to run it free or nearly free with Cloudflare in front.
+CreatorFlow is a standard Next.js 16 Node.js app (App Router, route handlers, `pg` / PGlite). There are two practical ways to run the app free or nearly free with Cloudflare in front — and a separate zero-cost way to host the static website + guide.
+
+## Option 0 — Static website (marketing site + guide) on Cloudflare
+
+The static site lives in [`website/`](../website) and the repo root [`wrangler.jsonc`](../wrangler.jsonc) publishes it as a **static-assets-only Worker** (no server code, no database, no env vars).
+
+### A. Workers → Connect to Git (Workers Builds)
+1. Cloudflare Dashboard → **Workers & Pages → Create → Workers → Connect to Git** → pick `artraw-tech/creatorflow`.
+2. Worker name: **`creatorflow`** (it must match `"name"` in `wrangler.jsonc`; change the config if you pick another name).
+3. Build settings:
+   - **Build command:** leave **empty** (do *not* use `npm run build` or OpenNext — that builds the full Next.js app, which needs Postgres + secrets).
+   - **Deploy command:** `npx wrangler deploy`
+   - **Root directory:** leave empty (repo root).
+4. Save and deploy. Every push to `main` re-deploys automatically. The site goes live at `https://creatorflow.<your-subdomain>.workers.dev/`.
+
+### B. Cloudflare Pages → Connect to Git
+1. **Workers & Pages → Create → Pages → Connect to Git** → pick the repo.
+2. Framework preset: **None** · Build command: **empty** · Build output directory: **`website`**.
+3. Save and deploy (live at `https://<project>.pages.dev/`).
+
+> Why the error page "This page couldn't load / A server error occurred"? That happens when a Worker is deployed with the Next.js app build but without `DATABASE_URL`, `AUTH_SECRET`, etc. For the static site use Option 0 above; for the full app use Option 1 or Option 2.
 
 ## Option 1 — Cloudflare Tunnel to the Docker stack (simplest, fully free)
 
@@ -26,13 +46,13 @@ Next.js 16 can be deployed to Cloudflare Workers with the OpenNext adapter, whic
 npm install -D @opennextjs/cloudflare wrangler
 ```
 
-Create `wrangler.jsonc`:
+Create `wrangler.app.jsonc` (keep the root `wrangler.jsonc` for the static website — do not overwrite it):
 
 ```jsonc
 {
-  "name": "creatorflow",
+  "name": "creatorflow-app",
   "main": ".open-next/worker.js",
-  "compatibility_date": "2025-03-01",
+  "compatibility_date": "2026-03-01",
   "compatibility_flags": ["nodejs_compat"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true }
@@ -50,8 +70,10 @@ Build and deploy:
 
 ```bash
 npx opennextjs-cloudflare build
-npx opennextjs-cloudflare deploy
+npx wrangler deploy -c wrangler.app.jsonc
 ```
+
+For Workers Builds (Connect to Git) on the full app: set **Build command** to `npx opennextjs-cloudflare build` and **Deploy command** to `npx wrangler deploy -c wrangler.app.jsonc`.
 
 Notes:
 

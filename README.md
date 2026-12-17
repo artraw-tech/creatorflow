@@ -60,7 +60,10 @@ The static marketing site and guide live in [`website/`](./website) — plain HT
 npm run site:publish   # copies website/ into the gh-pages branch and pushes it
 ```
 
-To host the same files on **Cloudflare Pages** instead, create a Pages project from this repo with an empty build command and `website` as the output directory.
+To host the same files on **Cloudflare**:
+
+- **Cloudflare Pages:** create a Pages project from this repo with an empty build command and `website` as the output directory.
+- **Cloudflare Workers (Connect to Git):** the root [`wrangler.jsonc`](./wrangler.jsonc) publishes `website/` as a static-assets-only Worker named `creatorflow`. In the Worker's build settings keep the **build command empty**, set the deploy command to `npx wrangler deploy`, then save/retry. Full steps (and why a Next.js build without env vars shows "server error") are in [`docs/cloudflare.md`](./docs/cloudflare.md).
 
 **Who is it for?** Coaches, course creators, designers, developers, newsletter writers and small studios in India and worldwide who want to sell digital products, take paid bookings, run a link-in-bio page and automate Instagram replies without paying rent to five different SaaS tools.
 
@@ -455,7 +458,8 @@ drizzle/               SQL migrations
 scripts/               load-env, migrate, seed, create-admin, generate-keys, publish-site.sh (website/ → gh-pages)
 tests/                 Vitest suites
 docs/                  deployment guides (Cloudflare, etc.)
-website/               static marketing site + plain-language guide (served by GitHub Pages from gh-pages)
+website/               static marketing site + plain-language guide (GitHub Pages / Cloudflare)
+wrangler.jsonc         Cloudflare Worker config: serves website/ as static assets
 ```
 
 ---

@@ -1,0 +1,12 @@
+{
+  // Static-assets-only Worker: publishes the marketing site + guide in ./website.
+  // Used by Cloudflare Workers Builds (Connect to Git -> deploy command: npx wrangler deploy,
+  // build command: empty). For the full Next.js app on Workers see docs/cloudflare.md (Option 2)
+  // and use a separate wrangler.app.jsonc config.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "creatorflow",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./website"
+  }
+}
