@@ -5,7 +5,7 @@
   // and use a separate wrangler.app.jsonc config.
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "creatorflow",
-  "compatibility_date": "2026-12-17",
+  "compatibility_date": "2026-03-01",
   "assets": {
     "directory": "./website"
   }
