@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next
+.next/
+out/
+build/
+next-env.d.ts
+
+# local data (PGlite)
+.data/
+*.sqlite
+*.sqlite-journal
+
+# env — never commit real secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# tests
+coverage/
+
+# misc
+.DS_Store
+*.pem
+*.log
+.vercel
+.turbo
+tsconfig.tsbuildinfo

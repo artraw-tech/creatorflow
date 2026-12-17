@@ -1,0 +1,29 @@
+# dependencies & build output (rebuilt inside the image)
+node_modules
+.next
+out
+coverage
+.turbo
+tsconfig.tsbuildinfo
+
+# local data and secrets
+.data
+.env
+.env.*
+.env.local
+.env.*.local
+
+# dev-only / not needed in the image build context
+.git
+.github
+.vscode
+.idea
+*.log
+*.md
+docs
+tests
+vitest.config.ts
+drizzle.config.ts
+.dockerignore
+Dockerfile
+docker-compose.yml

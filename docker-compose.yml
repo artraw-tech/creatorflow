@@ -1,0 +1,106 @@
+# ============================================================================
+# CreatorFlow — self-hosted stack: app + PostgreSQL + queue cron + optional n8n
+#
+# Usage:
+#   cp .env.example .env
+#   # fill in your brand, domain, AUTH_SECRET, ENCRYPTION_KEY, etc.
+#   docker compose up -d --build
+#
+# First run only (creates the admin account + optional demo data in the app):
+#   docker compose exec app npm run db:seed
+#   docker compose exec app npm run admin:create
+#
+# Optional n8n automation builder:
+#   docker compose --profile n8n up -d
+# ============================================================================
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: creatorflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-creatorflow}
+      POSTGRES_DB: creatorflow
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U creatorflow -d creatorflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    # Uncomment to inspect the database from your host:
+    # ports:
+    #   - "5432:5432"
+
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Compose overrides these so the app always talks to the bundled Postgres.
+      DATABASE_URL: postgres://creatorflow:${POSTGRES_PASSWORD:-creatorflow}@db:5432/creatorflow
+      DB_DRIVER: postgres
+      PGLITE_DATA_DIR: /app/.data/pglite
+      RUN_MIGRATIONS: "true"
+      RUN_SEED: "false"
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    volumes:
+      # Only used if you switch DB_DRIVER back to pglite.
+      - app_data:/app/.data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Calls the protected queue endpoint every 60 seconds so delayed nodes,
+  # retries and waiting runs make progress without an external cron service.
+  cron:
+    image: curlimages/curl:8.11.1
+    restart: unless-stopped
+    environment:
+      CRON_SECRET: ${CRON_SECRET}
+    depends_on:
+      - app
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          if [ -n "$$CRON_SECRET" ]; then
+            curl -fsS -m 50 -H "Authorization: Bearer $$CRON_SECRET" http://app:3000/api/cron/process-queue >/dev/null || echo "[cron] queue call failed";
+          else
+            echo "[cron] CRON_SECRET is not set in .env — skipping";
+          fi
+          sleep 60;
+        done
+
+  # Optional free/open-source automation builder. Start with:
+  #   docker compose --profile n8n up -d
+  # Then point n8n webhook nodes at http://app:3000 (inbound: /api/webhooks/n8n).
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    profiles: ["n8n"]
+    restart: unless-stopped
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: http://localhost:${N8N_PORT:-5678}/
+      N8N_SECURE_COOKIE: "false"
+      GENERIC_TIMEZONE: Asia/Kolkata
+      TZ: Asia/Kolkata
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  pgdata:
+  app_data:
+  n8n_data:
