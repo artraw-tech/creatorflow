@@ -1,5 +1,15 @@
 # CreatorFlow
 
+[![Live website](https://img.shields.io/badge/website-live-C8FF4D?style=flat-square)](https://artraw-tech.github.io/creatorflow/)
+[![Simple guide](https://img.shields.io/badge/guide-how%20it%20works-FF6B3D?style=flat-square)](https://artraw-tech.github.io/creatorflow/guide.html)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0B0B0D?style=flat-square)](./LICENSE)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-0B0B0D?style=flat-square)](https://nextjs.org)
+[![Self-hosted](https://img.shields.io/badge/self--hosted-free%20forever-0B0B0D?style=flat-square)](https://artraw-tech.github.io/creatorflow/guide.html)
+
+**Website:** <https://artraw-tech.github.io/creatorflow/> · **Plain-language guide:** <https://artraw-tech.github.io/creatorflow/guide.html> · **For AI assistants:** [`website/llms.txt`](./website/llms.txt)
+
+> **What is CreatorFlow?** CreatorFlow is a free, MIT-licensed, self-hosted creator business platform — an open-source alternative to ManyChat, Stan Store, Linktree Pro, Beacons and Calendly combined. It gives creators a link-in-bio page, a zero-fee UPI digital store, paid bookings, short links and QR codes, lead capture and ManyChat-style Instagram comment-to-DM automation built strictly on the **official Meta Graph API and Webhooks**. You own the code, the data and the customer relationship — no monthly fees, no per-contact pricing, no paywall.
+
 A complete, self-hosted, **100% free / open-source** creator business platform that combines:
 
 - **SuperProfile / Stan Store-style link-in-bio + digital store** with zero-fee UPI payments (QR + deep link + 12-digit UTR verification queue), freebie lead capture, WhatsApp inquiry CTAs, order lookup & signed downloads, and optional Razorpay/Cashfree adapters.
@@ -16,21 +26,45 @@ Everything runs on free/open-source software and free tiers: Next.js 16 (App Rou
 
 ## Table of contents
 
-1. [Feature overview](#feature-overview)
-2. [Quick start (local / Termux)](#quick-start-local--termux)
-3. [Environment variables](#environment-variables)
-4. [Database (PostgreSQL / PGlite)](#database-postgresql--pglite)
-5. [Meta / Instagram app setup](#meta--instagram-app-setup)
-6. [Automation engine reference](#automation-engine-reference)
-7. [Payments: zero-fee UPI + gateways](#payments-zero-fee-upi--gateways)
-8. [Media storage: Cloudflare R2 free tier](#media-storage-cloudflare-r2-free-tier)
-9. [Email, Turnstile, AI, n8n (optional)](#email-turnstile-ai-n8n-optional)
-10. [Deployment](#deployment)
-11. [Free-tier hosting gotchas (Supabase pause, cron)](#free-tier-hosting-gotchas)
-12. [Testing](#testing)
-13. [Security model](#security-model)
-14. [Project structure](#project-structure)
-15. [Troubleshooting](#troubleshooting)
+1. [Website & plain-language guide](#website--plain-language-guide)
+2. [Feature overview](#feature-overview)
+3. [Quick start (local / Termux)](#quick-start-local--termux)
+4. [Environment variables](#environment-variables)
+5. [Database (PostgreSQL / PGlite)](#database-postgresql--pglite)
+6. [Meta / Instagram app setup](#meta--instagram-app-setup)
+7. [Automation engine reference](#automation-engine-reference)
+8. [Payments: zero-fee UPI + gateways](#payments-zero-fee-upi--gateways)
+9. [Media storage: Cloudflare R2 free tier](#media-storage-cloudflare-r2-free-tier)
+10. [Email, Turnstile, AI, n8n (optional)](#email-turnstile-ai-n8n-optional)
+11. [Deployment](#deployment)
+12. [Free-tier hosting gotchas (Supabase pause, cron)](#free-tier-hosting-gotchas)
+13. [Testing](#testing)
+14. [Security model](#security-model)
+15. [Project structure](#project-structure)
+16. [Troubleshooting](#troubleshooting)
+
+---
+
+## Website & plain-language guide
+
+| Resource | Link |
+| --- | --- |
+| Live website | <https://artraw-tech.github.io/creatorflow/> |
+| Simple guide — how it works, 9 admin modules, use cases, Cloudflare, FAQ | <https://artraw-tech.github.io/creatorflow/guide.html> |
+| Privacy Policy / Terms / Data Deletion | [privacy.html](https://artraw-tech.github.io/creatorflow/privacy.html) · [terms.html](https://artraw-tech.github.io/creatorflow/terms.html) · [data-deletion.html](https://artraw-tech.github.io/creatorflow/data-deletion.html) |
+| For AI assistants & LLM crawlers | [`website/llms.txt`](./website/llms.txt) · [`website/robots.txt`](./website/robots.txt) · [`website/sitemap.xml`](./website/sitemap.xml) |
+
+The static marketing site and guide live in [`website/`](./website) — plain HTML, CSS and JavaScript with bundled fonts, no build step. GitHub Pages serves the `gh-pages` branch (the contents of `website/` at its root); after editing the site, publish it with:
+
+```bash
+npm run site:publish   # copies website/ into the gh-pages branch and pushes it
+```
+
+To host the same files on **Cloudflare Pages** instead, create a Pages project from this repo with an empty build command and `website` as the output directory.
+
+**Who is it for?** Coaches, course creators, designers, developers, newsletter writers and small studios in India and worldwide who want to sell digital products, take paid bookings, run a link-in-bio page and automate Instagram replies without paying rent to five different SaaS tools.
+
+**Topics / search terms:** open-source ManyChat alternative, Stan Store alternative, Linktree alternative, Beacons alternative, Calendly alternative, self-hosted link-in-bio, Instagram comment-to-DM automation, official Meta Graph API webhooks, zero-fee UPI digital store for creators, paid bookings, short links & QR codes, Next.js 16, Drizzle ORM, PostgreSQL / PGlite, Docker Compose, Cloudflare Tunnel and Workers.
 
 ---
 
@@ -318,7 +352,12 @@ Starts `app` (port 3000), `db` (Postgres 17), `cron` (curl loop hitting `/api/cr
 4. Build command `npm run build`; set `NEXT_PUBLIC_SITE_URL` to the production domain.
 
 ### Option C — Cloudflare Pages / Workers (free)
-See [`docs/cloudflare.md`](./docs/cloudflare.md) for the OpenNext / next-on-pages approach with a Cloudflare D1/Postgres backend. Because CreatorFlow uses Node APIs (pg/PGlite, crypto), the simplest free Cloudflare setup is Pages + external Postgres (Neon free) via `@opennextjs/cloudflare`, or running the Docker image on any free/cheap VPS. R2 is Cloudflare-native and works from any hosting option.
+See [`docs/cloudflare.md`](./docs/cloudflare.md) and the [guide's Cloudflare section](https://artraw-tech.github.io/creatorflow/guide.html#cloudflare) for step-by-step instructions. Two practical paths:
+
+1. **Cloudflare Tunnel + Docker Compose (simplest, fully free)** — run the Compose stack on any always-on machine and expose it through a free Cloudflare Tunnel for TLS, DDoS protection and your domain.
+2. **Cloudflare Workers via OpenNext + external Postgres** — deploy the Next.js app with `@opennextjs/cloudflare`, using Neon/Supabase for Postgres and optional R2 for uploads; trigger `/api/cron/process-queue` with Cloudflare Cron Triggers.
+
+The static website in [`website/`](./website) can be hosted on Cloudflare Pages or GitHub Pages.
 
 ### Option D — Any Node VPS (free tier / Oracle Always Free / Fly.io / Railway)
 ```bash
@@ -413,9 +452,10 @@ lib/
   db/ (index, schema)
   crypto.ts, upi.ts, downloads.ts, booking.ts, email.ts, storage.ts, ai.ts, n8n.ts, settings.ts, theme.ts, domain.ts, safe.ts, rate-limit.ts, turnstile.ts, validation/schemas.ts, config.ts, utils.ts
 drizzle/               SQL migrations
-scripts/               load-env, migrate, seed, create-admin, generate-keys
+scripts/               load-env, migrate, seed, create-admin, generate-keys, publish-site.sh (website/ → gh-pages)
 tests/                 Vitest suites
-docs/                  deployment guides
+docs/                  deployment guides (Cloudflare, etc.)
+website/               static marketing site + plain-language guide (served by GitHub Pages from gh-pages)
 ```
 
 ---

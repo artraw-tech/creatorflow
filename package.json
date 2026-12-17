@@ -20,6 +20,7 @@
     "db:setup": "npm run db:migrate && npm run db:seed",
     "admin:create": "node node_modules/tsx/dist/cli.mjs scripts/create-admin.ts",
     "keys:generate": "node node_modules/tsx/dist/cli.mjs scripts/generate-keys.ts",
+    "site:publish": "bash scripts/publish-site.sh",
     "dev:turbo": "node node_modules/next/dist/bin/next dev",
     "build:turbo": "node node_modules/next/dist/bin/next build"
   },
