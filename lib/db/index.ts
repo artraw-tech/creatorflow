@@ -1,8 +1,7 @@
-import { drizzle as drizzleNodePg, type NodePgDatabase } from "drizzle-orm/node-postgres";
-import { drizzle as drizzlePglite, type PgliteDatabase } from "drizzle-orm/pglite";
+import { drizzle as drizzleNodePg } from "drizzle-orm/node-postgres";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { Pool } from "pg";
-import { PGlite } from "@electric-sql/pglite";
+import type { PGlite } from "@electric-sql/pglite";
 import fs from "node:fs";
 import path from "node:path";
 import * as schema from "./schema";
@@ -60,7 +59,13 @@ export function getDb(): Database {
         const absolute = path.isAbsolute(dir) ? dir : path.join(process.cwd(), dir);
         fs.mkdirSync(absolute, { recursive: true });
       }
-      const client = new PGlite(dir);
+      // Lazy-load PGlite so serverless runtimes (Cloudflare Workers with DB_DRIVER=postgres)
+      // do not evaluate PGlite's filesystem/WASM bindings at module startup.
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const { PGlite: PGliteCtor } = require("@electric-sql/pglite") as typeof import("@electric-sql/pglite");
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const { drizzle: drizzlePglite } = require("drizzle-orm/pglite") as typeof import("drizzle-orm/pglite");
+      const client = new PGliteCtor(dir);
       g.__creatorflowPglite = client;
       g.__creatorflowDb = drizzlePglite(client, { schema }) as unknown as Database;
       g.__creatorflowDriver = "pglite";

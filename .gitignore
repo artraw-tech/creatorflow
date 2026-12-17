@@ -29,4 +29,6 @@ coverage/
 *.log
 .vercel
 .turbo
+.open-next/
+.wrangler/
 tsconfig.tsbuildinfo
